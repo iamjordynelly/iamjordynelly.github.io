@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: "*/15 * * * *"
     - cron: "7 5 * * *"   # abonnés : une fois par jour (6h07 / 7h07 à Paris)
+    # Le dimanche, rafraîchissement complet garanti vers 13h30 à Paris (heure d'hiver et d'été),
+    # avec une deuxième passe 30 min plus tard au cas où GitHub aurait un raté.
+    - cron: "31 11,12 * * 0"
+    - cron: "1 12,13 * * 0"
   workflow_dispatch:
 
 permissions:
@@ -32,6 +36,11 @@ jobs:
         with:
           node-version: 20
 
+      - name: Rafraîchissement du dimanche ?
+        id: sunday
+        if: github.event.schedule == '31 11,12 * * 0' || github.event.schedule == '1 12,13 * * 0'
+        run: echo "yes=true" >> "$GITHUB_OUTPUT"
+
       - name: Dernière vidéo YouTube
         id: video
         run: |
@@ -41,7 +50,7 @@ jobs:
 
       - name: Nombre d'abonnés (une fois par jour)
         id: followers
-        if: github.event.schedule == '7 5 * * *' || github.event_name == 'workflow_dispatch'
+        if: github.event.schedule == '7 5 * * *' || github.event_name == 'workflow_dispatch' || steps.sunday.outputs.yes == 'true'
         run: |
           out=$(node tools/update-followers.mjs)
           echo "$out"
@@ -61,13 +70,13 @@ jobs:
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      # On ne republie que si le site a changé (push manuel, nouvelle vidéo ou abonnés)
+      # On republie si le site a changé, au lancement manuel, et chaque dimanche après-midi
       - uses: actions/configure-pages@v5
-        if: github.event_name == 'push' || steps.save.outputs.changed == 'true'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.save.outputs.changed == 'true' || steps.sunday.outputs.yes == 'true'
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name == 'push' || steps.save.outputs.changed == 'true'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.save.outputs.changed == 'true' || steps.sunday.outputs.yes == 'true'
         with:
           path: .
       - id: deploy
         uses: actions/deploy-pages@v4
-        if: github.event_name == 'push' || steps.save.outputs.changed == 'true'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.save.outputs.changed == 'true' || steps.sunday.outputs.yes == 'true'
