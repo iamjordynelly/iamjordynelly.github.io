@@ -66,9 +66,9 @@ window.PROFILE = {
   ],
 
   latestVideo: {
-    id: "KE0dGryr7Xs",
-    title: "Partir en vacances sans son couple, c'est un red flag",
-    publishedAt: "2026-11-22T12:00:37Z",
+    id: "UEfR02-IAb8",
+    title: "Je fabrique un calendrier de l'avent pour ma copine",
+    publishedAt: "2026-11-29T12:00:24Z",
     views: 0,
     duration: ""
   },
