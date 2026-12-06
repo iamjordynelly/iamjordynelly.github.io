@@ -66,9 +66,9 @@ window.PROFILE = {
   ],
 
   latestVideo: {
-    id: "UEfR02-IAb8",
-    title: "Je fabrique un calendrier de l'avent pour ma copine",
-    publishedAt: "2026-11-29T12:00:24Z",
+    id: "XNJd1eOv5_8",
+    title: "Il poste tout sur les réseaux… sauf moi",
+    publishedAt: "2026-12-06T12:00:29Z",
     views: 0,
     duration: ""
   },
