@@ -66,9 +66,9 @@ window.PROFILE = {
   ],
 
   latestVideo: {
-    id: "XNJd1eOv5_8",
-    title: "Il poste tout sur les réseaux… sauf moi",
-    publishedAt: "2026-12-06T12:00:29Z",
+    id: "VnNy5Io9W18",
+    title: "Il s'est mis en couple… et il a disparu",
+    publishedAt: "2026-12-20T13:18:00Z",
     views: 0,
     duration: ""
   },
